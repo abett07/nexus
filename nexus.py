@@ -21,30 +21,31 @@ def ask(model, prompt):
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())["response"] 
 
-if sys.argv[1] == "add":
-    text = sys.argv[2]
-    sha = add_fact("general", "fact", "1", text)
-    print("ADDED:", sha)
-    sys.exit(0)        
+if __name__ == "__main__":
+    if sys.argv[1] == "add":
+        text = sys.argv[2]
+        sha = add_fact("general", "fact", "1", text)
+        print("ADDED:", sha)
+        sys.exit(0)        
 
-question = sys.argv[1]
-keyword = sys.argv[2] if len(sys.argv) > 2 else "frobnicate"
-model = pick()
-cached = get_cached(question)
-if cached:
-    print(cached["answer"])
-    print("SOURCE:", cached["source"])
-    print("MODEL:", cached["model"], "(CACHED)")
-    sys.exit(0)
-row = search(keyword)
-if row is None:
-    print("No evidence in notebook, Answer without notebook:")
-    print(ask(model, question))
+    question = sys.argv[1]
+    keyword = sys.argv[2] if len(sys.argv) > 2 else "frobnicate"
+    model = pick()
+    cached = get_cached(question)
+    if cached:
+        print(cached["answer"])
+        print("SOURCE:", cached["source"])
+        print("MODEL:", cached["model"], "(CACHED)")
+        sys.exit(0)
+    row = search(keyword)
+    if row is None:
+        print("No evidence in notebook, Answer without notebook:")
+        print(ask(model, question))
 
-else:
-    prompt = "Use only this evidense to answer.\n Evidence:" + row[0] + "\nQuestion: " + question  
-    answer = ask(model, prompt)
-    print(answer)
-    put_cached(question, answer, row[1], model)
-    print("SOURCE:", row[1])
-print("MODEL:", model)    
+    else:
+        prompt = "Use only this evidense to answer.\n Evidence:" + row[0] + "\nQuestion: " + question  
+        answer = ask(model, prompt)
+        print(answer)
+        put_cached(question, answer, row[1], model)
+        print("SOURCE:", row[1])
+    print("MODEL:", model)    
