@@ -4,6 +4,7 @@ import sqlite3
 import sys
 import urllib.request
 from add_fact import add_fact
+from cache import get_cached, put_cached
 
 from registry import pick
 
@@ -29,6 +30,12 @@ if sys.argv[1] == "add":
 question = sys.argv[1]
 keyword = sys.argv[2] if len(sys.argv) > 2 else "frobnicate"
 model = pick()
+cached = get_cached(question)
+if cached:
+    print(cached["answer"])
+    print("SOURCE:", cached["source"])
+    print("MODEL:", cached["model"], "(CACHED)")
+    sys.exit(0)
 row = search(keyword)
 if row is None:
     print("No evidence in notebook, Answer without notebook:")
@@ -36,6 +43,9 @@ if row is None:
 
 else:
     prompt = "Use only this evidense to answer.\n Evidence:" + row[0] + "\nQuestion: " + question  
-    print(ask(model, prompt))
+    answer = ask(model, prompt)
+    print(answer)
+    print("SOURCE:", row[1])
+    put_cached(question, answer, row[1], model)
     print("SOURCE:", row[1])
 print("MODEL:", model)    
