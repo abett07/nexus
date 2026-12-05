@@ -45,7 +45,6 @@ else:
     prompt = "Use only this evidense to answer.\n Evidence:" + row[0] + "\nQuestion: " + question  
     answer = ask(model, prompt)
     print(answer)
-    print("SOURCE:", row[1])
     put_cached(question, answer, row[1], model)
     print("SOURCE:", row[1])
 print("MODEL:", model)    
