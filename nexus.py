@@ -3,6 +3,7 @@ import json
 import sqlite3
 import sys
 import urllib.request
+from add_fact import add_fact
 
 from registry import pick
 
@@ -18,6 +19,12 @@ def ask(model, prompt):
     req = urllib.request.Request(OLLAMA, data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())["response"] 
+
+if sys.argv[1] == "add":
+    text = sys.argv[2]
+    sha = add_fact("general", "fact", "1", text)
+    print("ADDED:", sha)
+    sys.exit(0)        
 
 question = sys.argv[1]
 keyword = sys.argv[2] if len(sys.argv) > 2 else "frobnicate"

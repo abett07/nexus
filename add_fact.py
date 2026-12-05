@@ -14,4 +14,6 @@ def add_fact(scope, name , version , text):
     return sha
 
 
-add_fact("models", "Bonsai 2 4B", "2", "Bonsao 2 4B is a ternary rebuild of qwen3.5-4b. it runs on stock OLLAMA with Ollama run bonsai-2:4b.")    
+if __name__ == "__main__":
+    add_fact("models", "Bonsai 2 4B", "2",
+             "Bonsai 2 4B is a ternary rebuild of Qwen3.5-4B. It runs on stock Ollama with ollama run bonsai-2:4b.")
