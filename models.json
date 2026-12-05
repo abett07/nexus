@@ -1,0 +1,7 @@
+{
+    "models": [
+        {"name": "bonsai-2:4b", "size-gb": 1.6, "use": "fast , everyday"},
+        {"name": "bonsai-2:9b", "size-gb": 3.2, "use": "better answers, slower"}
+    ],
+    "default": "bonsai-2:4b"
+}
